@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: tabai-db
+    environment:
+      POSTGRES_USER: tabai
+      POSTGRES_PASSWORD: tabai_password
+      POSTGRES_DB: tabai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  analyzer:
+    build:
+      context: ./backend/analyzer
+    container_name: tabai-analyzer
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
